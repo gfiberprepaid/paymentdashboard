@@ -1,0 +1,1274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101fc8">
+
+<title>Submit Payment | Globe at Home</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --blue: #172bea;
+    --deep: #1019a9;
+    --pink: #ed16b7;
+    --cyan: #27e4f5;
+    --white: #fff;
+    --muted: #737b9b;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    font-family: 'Poppins', sans-serif;
+    color: #172044;
+    background:
+        radial-gradient(circle at 0% 0%, #542cff 0%, transparent 35%),
+        radial-gradient(circle at 100% 80%, #ed16b7 0%, transparent 30%),
+        linear-gradient(145deg, #101bc5, #172bea 55%, #091a9d);
+    padding: 24px 14px 40px;
+    overflow-x: hidden;
+}
+
+.background-glow {
+    position: fixed;
+    width: 240px;
+    height: 240px;
+    border-radius: 50%;
+    filter: blur(90px);
+    opacity: .3;
+    pointer-events: none;
+}
+
+.glow-one {
+    background: #ff20c7;
+    top: 10%;
+    left: -130px;
+}
+
+.glow-two {
+    background: #27e4f5;
+    bottom: 5%;
+    right: -130px;
+}
+
+.wrapper {
+    position: relative;
+    width: 100%;
+    max-width: 470px;
+    margin: auto;
+}
+
+/* HEADER */
+
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: white;
+    margin-bottom: 23px;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+}
+
+.brand-img {
+    max-height: 46px;
+    width: auto;
+    object-fit: contain;
+    display: block;
+}
+
+.secure-label {
+    font-size: 9px;
+    font-weight: 800;
+    background: #ffffff20;
+    border: 1px solid #ffffff70;
+    padding: 7px 10px;
+    border-radius: 30px;
+}
+
+/* INTRO */
+
+.intro {
+    color: white;
+    margin-bottom: 23px;
+}
+
+.intro-label {
+    display: inline-block;
+    background: var(--pink);
+    padding: 6px 13px;
+    border-radius: 30px;
+    border: 1px solid white;
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    margin-bottom: 13px;
+}
+
+.intro h1 {
+    font-size: 34px;
+    font-weight: 900;
+    line-height: 1.15;
+    letter-spacing: -1.2px;
+}
+
+.intro h1 span {
+    color: var(--cyan);
+}
+
+.intro p {
+    margin-top: 10px;
+    color: #e4e9ff;
+    font-size: 11px;
+    line-height: 1.8;
+}
+
+/* FORM CARD */
+
+.form-card {
+    background: #fff;
+    border-radius: 23px;
+    overflow: hidden;
+    box-shadow: 0 20px 60px #050c6260;
+    animation: appear .7s ease both;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.card-heading {
+    position: relative;
+    padding: 22px 21px;
+    background: linear-gradient(110deg, #ed16b7, #a91de3 55%, #1646e9);
+    color: white;
+    overflow: hidden;
+}
+
+.card-heading::after {
+    content: "";
+    position: absolute;
+    width: 150px;
+    height: 150px;
+    right: -65px;
+    top: -95px;
+    border: 20px solid #ffffff20;
+    border-radius: 50%;
+}
+
+.card-heading h2 {
+    font-size: 19px;
+    font-weight: 900;
+}
+
+.card-heading p {
+    margin-top: 5px;
+    font-size: 10px;
+    color: #f0eaff;
+}
+
+.form-content {
+    padding: 22px 20px 24px;
+}
+
+/* FORM SECTIONS */
+
+.section-title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 12px;
+    font-weight: 800;
+    color: #172bea;
+    margin-bottom: 17px;
+}
+
+.section-number {
+    width: 26px;
+    height: 26px;
+    border-radius: 8px;
+    display: grid;
+    place-items: center;
+    color: white;
+    background: linear-gradient(135deg, #ed16b7, #173bea);
+    font-size: 11px;
+}
+
+.field {
+    margin-bottom: 16px;
+}
+
+.field label {
+    display: block;
+    color: #28304c;
+    font-size: 10px;
+    font-weight: 800;
+    margin-bottom: 7px;
+}
+
+.required {
+    color: #ed16b7;
+}
+
+.field input,
+.field textarea,
+.field select {
+    width: 100%;
+    min-height: 48px;
+    padding: 12px 13px;
+    border: 1.5px solid #e0e4f0;
+    border-radius: 10px;
+    background: #f8f9ff;
+    color: #172044;
+    outline: none;
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 500;
+    transition: .25s ease;
+}
+
+.field textarea {
+    min-height: 75px;
+    resize: vertical;
+}
+
+.field input:focus,
+.field textarea:focus,
+.field select:focus {
+    border-color: #2439f0;
+    background: white;
+    box-shadow: 0 0 0 4px #2439f014;
+}
+
+.field input::placeholder,
+.field textarea::placeholder {
+    color: #a2a8bd;
+}
+
+/* PAYMENT METHOD */
+
+.payment-options {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+}
+
+.payment-option {
+    position: relative;
+}
+
+.payment-option input {
+    position: absolute;
+    opacity: 0;
+    width: 1px;
+    height: 1px;
+}
+
+.payment-option label {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 57px;
+    padding: 10px;
+    border: 1.5px solid #e0e4f0;
+    border-radius: 11px;
+    background: #f8f9ff;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+    transition: .25s ease;
+    margin-bottom: 0;
+}
+
+.payment-option input:checked + label {
+    border-color: #2439f0;
+    background: #eff1ff;
+    box-shadow: 0 0 0 3px #2439f018;
+    color: #172bea;
+}
+
+.payment-option input:focus-visible + label {
+    outline: 3px solid #27e4f5;
+    outline-offset: 3px;
+}
+
+/* DIVIDER */
+
+.form-divider {
+    height: 1px;
+    background: #e9ebf4;
+    margin: 23px 0;
+}
+
+/* UPLOAD AREA */
+
+.upload-box {
+    position: relative;
+    border: 2px dashed #b8c1ef;
+    border-radius: 15px;
+    padding: 22px 14px;
+    background: linear-gradient(145deg, #f7f8ff, #f2f3ff);
+    text-align: center;
+    transition: .3s ease;
+    cursor: pointer;
+    display: block;
+}
+
+.upload-box:hover {
+    border-color: #ed16b7;
+    background: #fff5fd;
+}
+
+.upload-icon {
+    width: 52px;
+    height: 52px;
+    margin: 0 auto 10px;
+    display: grid;
+    place-items: center;
+    border-radius: 16px;
+    color: white;
+    background: linear-gradient(135deg, #ed16b7, #2639ed);
+    box-shadow: 0 6px 15px #ed16b740;
+}
+
+.upload-icon svg {
+    width: 25px;
+    height: 25px;
+    fill: none;
+    stroke: white;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.upload-box h3 {
+    font-size: 12px;
+    font-weight: 800;
+    color: #202b53;
+}
+
+.upload-box p {
+    font-size: 9px;
+    color: #8189a5;
+    margin-top: 5px;
+}
+
+.upload-box input {
+    display: none;
+}
+
+.upload-preview {
+    display: none;
+    margin-top: 15px;
+    padding: 10px;
+    background: white;
+    border: 1px solid #e3e6f4;
+    border-radius: 11px;
+    text-align: left;
+}
+
+.upload-preview.active {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.upload-preview img {
+    width: 58px;
+    height: 58px;
+    border-radius: 8px;
+    object-fit: cover;
+    border: 1px solid #e5e7f1;
+}
+
+.preview-details {
+    flex: 1;
+    min-width: 0;
+}
+
+.preview-details strong {
+    display: block;
+    font-size: 10px;
+    overflow-wrap: anywhere;
+    color: #172044;
+}
+
+.preview-details small {
+    display: block;
+    margin-top: 4px;
+    font-size: 9px;
+    color: #7b8299;
+}
+
+.remove-image {
+    border: none;
+    color: #e32383;
+    background: #fff0f7;
+    padding: 8px;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 9px;
+    font-weight: 800;
+    cursor: pointer;
+}
+
+.upload-help {
+    font-size: 9px;
+    color: #858ba2;
+    margin-top: 10px;
+    line-height: 1.7;
+}
+
+/* SUBMIT */
+
+.submit-button {
+    width: 100%;
+    min-height: 57px;
+    border: 0;
+    border-radius: 12px;
+    margin-top: 22px;
+    padding: 12px;
+    background: linear-gradient(105deg, #ed16b7, #a519e6 55%, #1648ed);
+    color: white;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 900;
+    letter-spacing: .7px;
+    cursor: pointer;
+    box-shadow: 0 6px 0 #101caa, 0 10px 22px #182bdc35;
+    transition: .25s ease;
+}
+
+.submit-button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 9px 0 #101caa, 0 15px 25px #182bdc40;
+}
+
+.submit-button:active {
+    transform: translateY(3px);
+    box-shadow: 0 2px 0 #101caa;
+}
+
+.submit-button:disabled {
+    opacity: .65;
+    cursor: wait;
+    transform: none;
+}
+
+.button-content {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+
+.button-arrow {
+    font-size: 19px;
+}
+
+/* STATUS */
+
+.status {
+    display: none;
+    margin-top: 17px;
+    padding: 14px;
+    border-radius: 11px;
+    font-size: 10px;
+    line-height: 1.7;
+    text-align: center;
+}
+
+.status.success {
+    display: block;
+    color: #087c4b;
+    background: #e8fff4;
+    border: 1px solid #a9ebca;
+}
+
+.status.error {
+    display: block;
+    color: #b51d46;
+    background: #fff0f3;
+    border: 1px solid #ffc3d0;
+}
+
+.status strong {
+    display: block;
+    font-size: 12px;
+    margin-bottom: 4px;
+}
+
+/* PREVIEW MODAL */
+
+.modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(8, 14, 72, 0.78);
+    backdrop-filter: blur(4px);
+    z-index: 1000;
+    padding: 16px;
+    align-items: center;
+    justify-content: center;
+    overflow-y: auto;
+}
+
+.modal-overlay.active {
+    display: flex;
+}
+
+.modal-card {
+    background: #ffffff;
+    width: 100%;
+    max-width: 430px;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 25px 60px rgba(0, 0, 0, 0.4);
+    animation: modalPop .25s ease both;
+}
+
+@keyframes modalPop {
+    from { opacity: 0; transform: scale(0.95) translateY(10px); }
+    to { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+.modal-header {
+    padding: 18px 20px;
+    background: linear-gradient(110deg, #ed16b7, #1646e9);
+    color: white;
+}
+
+.modal-header h3 {
+    font-size: 16px;
+    font-weight: 900;
+}
+
+.modal-header p {
+    font-size: 10px;
+    color: #eef1ff;
+    margin-top: 3px;
+}
+
+.modal-body {
+    padding: 18px 20px;
+    max-height: 65vh;
+    overflow-y: auto;
+}
+
+.preview-item {
+    padding: 10px 0;
+    border-bottom: 1px solid #eef0f8;
+}
+
+.preview-item:last-child {
+    border-bottom: none;
+}
+
+.preview-label {
+    font-size: 9px;
+    font-weight: 800;
+    color: #737b9b;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+}
+
+.preview-value {
+    font-size: 12px;
+    font-weight: 700;
+    color: #172044;
+    margin-top: 3px;
+    overflow-wrap: anywhere;
+}
+
+.preview-receipt-box {
+    margin-top: 8px;
+    border: 1px solid #e0e4f0;
+    border-radius: 10px;
+    padding: 8px;
+    background: #f8f9ff;
+    text-align: center;
+}
+
+.preview-receipt-box img {
+    max-width: 100%;
+    max-height: 170px;
+    border-radius: 7px;
+    object-fit: contain;
+    display: block;
+    margin: 0 auto 6px;
+}
+
+.preview-receipt-box span {
+    font-size: 10px;
+    font-weight: 600;
+    color: #48516e;
+    display: block;
+    overflow-wrap: anywhere;
+}
+
+.modal-actions {
+    display: grid;
+    grid-template-columns: 1fr 1.3fr;
+    gap: 10px;
+    padding: 14px 20px 20px;
+    background: #f8f9ff;
+    border-top: 1px solid #e9ebf4;
+}
+
+.btn-edit {
+    min-height: 46px;
+    border: 1.5px solid #d5dbf0;
+    background: white;
+    color: #28304c;
+    border-radius: 10px;
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: .2s ease;
+}
+
+.btn-edit:hover {
+    background: #eff1ff;
+    border-color: #172bea;
+    color: #172bea;
+}
+
+.btn-confirm {
+    min-height: 46px;
+    border: none;
+    background: linear-gradient(105deg, #ed16b7, #1648ed);
+    color: white;
+    border-radius: 10px;
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 900;
+    letter-spacing: 0.4px;
+    cursor: pointer;
+    box-shadow: 0 4px 14px #182bdc35;
+    transition: .2s ease;
+}
+
+.btn-confirm:hover {
+    opacity: 0.92;
+}
+
+/* SUCCESS SCREEN */
+
+.success-screen {
+    display: none;
+    text-align: center;
+    padding: 30px 15px;
+}
+
+.success-screen.active {
+    display: block;
+}
+
+.success-check {
+    width: 75px;
+    height: 75px;
+    margin: 0 auto 17px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: linear-gradient(145deg, #14d99a, #00a96e);
+    color: white;
+    font-size: 38px;
+    box-shadow: 0 0 0 10px #15c88a20, 0 10px 25px #00a96e35;
+    animation: successPop .6s ease both;
+}
+
+@keyframes successPop {
+    from { transform: scale(.4); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+}
+
+.success-screen h2 {
+    font-size: 22px;
+    font-weight: 900;
+    color: #1428ce;
+}
+
+.success-screen > p {
+    font-size: 11px;
+    color: #737b95;
+    line-height: 1.8;
+    margin-top: 10px;
+}
+
+.success-reminder {
+    margin-top: 22px;
+    padding: 17px 14px;
+    border-radius: 13px;
+    background: linear-gradient(135deg, #edf2ff, #fff0fa);
+    border: 1px solid #dfe5ff;
+}
+
+.success-reminder strong {
+    display: block;
+    color: #ed16a9;
+    font-size: 13px;
+    font-weight: 900;
+}
+
+.success-reminder p {
+    font-size: 10px;
+    color: #48516e;
+    margin-top: 7px;
+    line-height: 1.8;
+}
+
+.reference-filename {
+    margin-top: 15px;
+    padding: 10px;
+    background: #f3f5ff;
+    border-radius: 8px;
+    color: #3441ba;
+    font-size: 10px;
+    overflow-wrap: anywhere;
+}
+
+/* FOOTER */
+
+.footer {
+    color: white;
+    text-align: center;
+    padding: 24px 10px 0;
+}
+
+.footer-brand {
+    color: var(--cyan);
+    font-size: 12px;
+    font-weight: 900;
+    letter-spacing: 2px;
+}
+
+.footer p {
+    margin-top: 7px;
+    font-size: 9px;
+    color: #dfe6ff;
+    line-height: 1.8;
+}
+
+@media (max-width: 360px) {
+    .intro h1 { font-size: 30px; }
+    .form-content { padding: 19px 15px; }
+    .brand-img { max-height: 38px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="background-glow glow-one"></div>
+<div class="background-glow glow-two"></div>
+
+<main class="wrapper">
+
+<!-- HEADER -->
+
+<header class="topbar">
+    <div class="brand">
+        <img src="GLOBE.png" alt="Globe at Home Prepaid Internet" class="brand-img">
+    </div>
+
+    <div class="secure-label">PAYMENT PORTAL</div>
+</header>
+
+<!-- INTRO -->
+
+<section class="intro">
+    <div class="intro-label">PAYMENT VERIFICATION</div>
+
+    <h1>
+        COMPLETE YOUR<br>
+        <span>PAYMENT DETAILS.</span>
+    </h1>
+
+    <p>
+        Thank you for choosing Globe at Home Prepaid.
+        Please provide your payment information and
+        upload a clear image of your payment receipt.
+    </p>
+</section>
+
+<!-- FORM CARD -->
+
+<section class="form-card">
+
+    <div class="card-heading">
+        <h2>Payment Submission</h2>
+        <p>Please complete all required information below.</p>
+    </div>
+
+    <div class="form-content" id="formContent">
+
+        <form id="paymentForm">
+
+            <!-- PERSONAL INFORMATION -->
+
+            <div class="section-title">
+                <span class="section-number">01</span>
+                PERSONAL INFORMATION
+            </div>
+
+            <div class="field">
+                <label for="fullName">FULL NAME <span class="required">*</span></label>
+                <input
+                    type="text"
+                    id="fullName"
+                    name="fullName"
+                    placeholder="Enter your complete name"
+                    autocomplete="name"
+                    required
+                    maxlength="100">
+            </div>
+
+            <div class="field">
+                <label for="address">COMPLETE ADDRESS <span class="required">*</span></label>
+                <textarea
+                    id="address"
+                    name="address"
+                    placeholder="House number, street, barangay, city..."
+                    autocomplete="street-address"
+                    required
+                    maxlength="300"></textarea>
+            </div>
+
+            <div class="field">
+                <label for="contactNo">CONTACT NUMBER <span class="required">*</span></label>
+                <input
+                    type="tel"
+                    id="contactNo"
+                    name="contactNo"
+                    placeholder="09XXXXXXXXX"
+                    autocomplete="tel"
+                    inputmode="tel"
+                    required
+                    maxlength="20">
+            </div>
+
+            <div class="form-divider"></div>
+
+            <!-- PAYMENT INFORMATION -->
+
+            <div class="section-title">
+                <span class="section-number">02</span>
+                PAYMENT INFORMATION
+            </div>
+
+            <div class="field">
+                <label>TYPE OF PAYMENT <span class="required">*</span></label>
+
+                <div class="payment-options">
+
+                    <div class="payment-option">
+                        <input
+                            type="radio"
+                            id="gcash"
+                            name="paymentMethod"
+                            value="GCash"
+                            required>
+                        <label for="gcash">
+                            GCash
+                        </label>
+                    </div>
+
+                    <div class="payment-option">
+                        <input
+                            type="radio"
+                            id="maya"
+                            name="paymentMethod"
+                            value="MAYA"
+                            required>
+                        <label for="maya">
+                            MAYA
+                        </label>
+                    </div>
+
+                </div>
+            </div>
+
+            <div class="field">
+                <label for="referenceNo">REFERENCE NUMBER <span class="required">*</span></label>
+                <input
+                    type="text"
+                    id="referenceNo"
+                    name="referenceNo"
+                    placeholder="Enter your payment reference number"
+                    required
+                    maxlength="100">
+            </div>
+
+            <div class="form-divider"></div>
+
+            <!-- RECEIPT UPLOAD -->
+
+            <div class="section-title">
+                <span class="section-number">03</span>
+                PAYMENT RECEIPT
+            </div>
+
+            <div class="field">
+                <label>ATTACH PAYMENT RECEIPT <span class="required">*</span></label>
+
+                <label class="upload-box" for="receipt">
+                    <div class="upload-icon">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M12 16V4"/>
+                            <path d="m7 9 5-5 5 5"/>
+                            <path d="M4 16v4h16v-4"/>
+                        </svg>
+                    </div>
+
+                    <h3>Upload Your Receipt</h3>
+                    <p>Tap here to select your payment screenshot</p>
+
+                    <input
+                        type="file"
+                        id="receipt"
+                        name="receipt"
+                        accept="image/jpeg,image/png,image/webp"
+                        required>
+                </label>
+
+                <div class="upload-preview" id="uploadPreview">
+                    <img id="previewImage" alt="Receipt preview">
+
+                    <div class="preview-details">
+                        <strong id="fileName">receipt.jpg</strong>
+                        <small id="fileSize">0 KB</small>
+                    </div>
+
+                    <button
+                        type="button"
+                        class="remove-image"
+                        id="removeImage">
+                        REMOVE
+                    </button>
+                </div>
+
+                <p class="upload-help">
+                    Accepted formats: JPG, PNG, WEBP.<br>
+                    Maximum file size: 5 MB. Only one image is allowed.
+                </p>
+            </div>
+
+            <!-- SUBMIT -->
+
+            <button type="submit" class="submit-button" id="submitButton">
+                <span class="button-content">
+                    <span id="buttonText">REVIEW &amp; SUBMIT PAYMENT</span>
+                    <span class="button-arrow">→</span>
+                </span>
+            </button>
+
+            <div class="status" id="statusMessage" role="status" aria-live="polite"></div>
+
+        </form>
+
+    </div>
+
+    <!-- SUCCESS SCREEN -->
+
+    <div class="success-screen" id="successScreen">
+
+        <div class="success-check">✓</div>
+
+        <h2>PAYMENT SUBMITTED!</h2>
+
+        <p>
+            Your payment information and receipt have been
+            successfully received.
+            Thank you for choosing Globe at Home!
+        </p>
+
+        <div class="success-reminder">
+            <strong>PLEASE WAIT WITHIN 24 HOURS.</strong>
+            <p>
+                Your payment submission is now awaiting verification.
+                Please allow up to 24 hours for processing and confirmation.
+            </p>
+        </div>
+
+        <div class="reference-filename" id="submittedFile"></div>
+
+    </div>
+
+</section>
+
+<!-- FOOTER -->
+
+<footer class="footer">
+    <div class="footer-brand">GLOBE AT HOME PREPAID</div>
+    <p>
+        Secure Payment Submission Portal<br>
+        Thank you for your continued support!
+    </p>
+</footer>
+
+</main>
+
+<!-- PREVIEW MODAL -->
+
+<div class="modal-overlay" id="previewModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-card">
+        <div class="modal-header">
+            <h3 id="modalTitle">Review Your Details</h3>
+            <p>Please verify that all information below is accurate before submitting.</p>
+        </div>
+
+        <div class="modal-body">
+            <div class="preview-item">
+                <div class="preview-label">Full Name</div>
+                <div class="preview-value" id="modalFullName"></div>
+            </div>
+
+            <div class="preview-item">
+                <div class="preview-label">Complete Address</div>
+                <div class="preview-value" id="modalAddress"></div>
+            </div>
+
+            <div class="preview-item">
+                <div class="preview-label">Contact Number</div>
+                <div class="preview-value" id="modalContactNo"></div>
+            </div>
+
+            <div class="preview-item">
+                <div class="preview-label">Type of Payment</div>
+                <div class="preview-value" id="modalPaymentMethod"></div>
+            </div>
+
+            <div class="preview-item">
+                <div class="preview-label">Reference Number</div>
+                <div class="preview-value" id="modalReferenceNo"></div>
+            </div>
+
+            <div class="preview-item">
+                <div class="preview-label">Payment Receipt</div>
+                <div class="preview-receipt-box">
+                    <img id="modalReceiptImg" alt="Uploaded receipt preview">
+                    <span id="modalReceiptName"></span>
+                </div>
+            </div>
+        </div>
+
+        <div class="modal-actions">
+            <button type="button" class="btn-edit" id="editDetailsBtn">EDIT DETAILS</button>
+            <button type="button" class="btn-confirm" id="confirmSubmitBtn">CONFIRM &amp; SUBMIT</button>
+        </div>
+    </div>
+</div>
+
+<script>
+// ELEMENTS
+const form = document.getElementById("paymentForm");
+const formContent = document.getElementById("formContent");
+const successScreen = document.getElementById("successScreen");
+const submittedFile = document.getElementById("submittedFile");
+
+const receiptInput = document.getElementById("receipt");
+const preview = document.getElementById("uploadPreview");
+const previewImage = document.getElementById("previewImage");
+const fileName = document.getElementById("fileName");
+const fileSize = document.getElementById("fileSize");
+const removeImage = document.getElementById("removeImage");
+
+const submitButton = document.getElementById("submitButton");
+const buttonText = document.getElementById("buttonText");
+const statusMessage = document.getElementById("statusMessage");
+
+// MODAL ELEMENTS
+const previewModal = document.getElementById("previewModal");
+const modalFullName = document.getElementById("modalFullName");
+const modalAddress = document.getElementById("modalAddress");
+const modalContactNo = document.getElementById("modalContactNo");
+const modalPaymentMethod = document.getElementById("modalPaymentMethod");
+const modalReferenceNo = document.getElementById("modalReferenceNo");
+const modalReceiptImg = document.getElementById("modalReceiptImg");
+const modalReceiptName = document.getElementById("modalReceiptName");
+const editDetailsBtn = document.getElementById("editDetailsBtn");
+const confirmSubmitBtn = document.getElementById("confirmSubmitBtn");
+
+let uploadedDataUrl = "";
+
+// SHOW STATUS MESSAGE
+function showStatus(type, title, message) {
+    statusMessage.className = "status " + type;
+    statusMessage.innerHTML = `<strong>${title}</strong>${message}`;
+}
+
+function clearStatus() {
+    statusMessage.className = "status";
+    statusMessage.innerHTML = "";
+}
+
+// RECEIPT FILE HANDLING
+receiptInput.addEventListener("change", function () {
+    clearStatus();
+    const file = this.files[0];
+    if (!file) return;
+
+    const validTypes = ["image/jpeg", "image/png", "image/webp"];
+    if (!validTypes.includes(file.type)) {
+        showStatus("error", "Invalid File Format", "Please upload a JPG, PNG, or WEBP image.");
+        this.value = "";
+        return;
+    }
+
+    const maxSize = 5 * 1024 * 1024; // 5 MB
+    if (file.size > maxSize) {
+        showStatus("error", "File Too Large", "Maximum allowed file size is 5 MB.");
+        this.value = "";
+        return;
+    }
+
+    const reader = new FileReader();
+    reader.onload = function (e) {
+        uploadedDataUrl = e.target.result;
+        previewImage.src = uploadedDataUrl;
+        fileName.textContent = file.name;
+        fileSize.textContent = (file.size / 1024).toFixed(1) + " KB";
+        preview.classList.add("active");
+    };
+    reader.readAsDataURL(file);
+});
+
+// REMOVE UPLOADED RECEIPT
+removeImage.addEventListener("click", function () {
+    receiptInput.value = "";
+    uploadedDataUrl = "";
+    previewImage.src = "";
+    preview.classList.remove("active");
+    clearStatus();
+});
+
+// OPEN PREVIEW MODAL ON FORM SUBMIT
+form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    clearStatus();
+
+    const fullNameVal = document.getElementById("fullName").value.trim();
+    const addressVal = document.getElementById("address").value.trim();
+    const contactNoVal = document.getElementById("contactNo").value.trim();
+    const paymentMethodEl = document.querySelector('input[name="paymentMethod"]:checked');
+    const referenceNoVal = document.getElementById("referenceNo").value.trim();
+    const file = receiptInput.files[0];
+
+    if (!paymentMethodEl || !file) {
+        showStatus("error", "Incomplete Details", "Please complete all required fields and upload your receipt.");
+        return;
+    }
+
+    // Populate modal fields
+    modalFullName.textContent = fullNameVal;
+    modalAddress.textContent = addressVal;
+    modalContactNo.textContent = contactNoVal;
+    modalPaymentMethod.textContent = paymentMethodEl.value;
+    modalReferenceNo.textContent = referenceNoVal;
+    modalReceiptImg.src = uploadedDataUrl;
+    modalReceiptName.textContent = file.name;
+
+    previewModal.classList.add("active");
+});
+
+// CLOSE MODAL TO EDIT DETAILS
+editDetailsBtn.addEventListener("click", function () {
+    previewModal.classList.remove("active");
+});
+
+// CLOSE MODAL ON BACKDROP CLICK
+previewModal.addEventListener("click", function (e) {
+    if (e.target === previewModal) {
+        previewModal.classList.remove("active");
+    }
+});
+
+// CONFIRM AND FINALIZE SUBMISSION
+const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzoexO69payUAYzg3xXTfKVpF07zXM_CaDiIximL-wmWmyByXTPZ5RtudCwuMmKBNyG/exec";
+
+confirmSubmitBtn.addEventListener("click", async function () {
+    previewModal.classList.remove("active");
+    submitButton.disabled = true;
+    buttonText.textContent = "SUBMITTING...";
+    clearStatus();
+
+    const file = receiptInput.files[0];
+    const fullNameVal = document.getElementById("fullName").value.trim();
+    const addressVal = document.getElementById("address").value.trim();
+    const contactNoVal = document.getElementById("contactNo").value.trim();
+    const paymentMethodEl = document.querySelector('input[name="paymentMethod"]:checked');
+    const referenceNoVal = document.getElementById("referenceNo").value.trim();
+
+    const payload = {
+        fullName: fullNameVal,
+        address: addressVal,
+        contactNo: contactNoVal,
+        paymentMethod: paymentMethodEl ? paymentMethodEl.value : "",
+        referenceNo: referenceNoVal,
+        imageName: file ? file.name : "",
+        imageDataUrl: uploadedDataUrl
+    };
+
+    try {
+        // Using text/plain avoids CORS preflight issues with Google Apps Script
+        const response = await fetch(APPS_SCRIPT_URL, {
+            method: "POST",
+            headers: { "Content-Type": "text/plain;charset=utf-8" },
+            body: JSON.stringify(payload)
+        });
+
+        const result = await response.json();
+
+        if (!result.success) {
+            throw new Error(result.error || "Upload failed.");
+        }
+
+        formContent.style.display = "none";
+        submittedFile.textContent = `Reference #: ${referenceNoVal} | Saved File: ${result.fileName || (file ? file.name : "")}`;
+        successScreen.classList.add("active");
+        window.scrollTo({ top: 0, behavior: "smooth" });
+    } catch (error) {
+        submitButton.disabled = false;
+        buttonText.textContent = "REVIEW & SUBMIT PAYMENT";
+        showStatus(
+            "error",
+            "Submission Failed",
+            "Could not send your payment details. Please check your connection and try again."
+        );
+        console.error(error);
+    }
+});
+</script>
+
+</body>
+</html>
